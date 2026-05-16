@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProChat & Video</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h3><i class="fa-solid fa-comments"></i> ProChat</h3>
+                <span id="my-name" class="my-name"></span>
+            </div>
+            <ul id="user-list" class="user-list">
+                </ul>
+        </div>
+
+        <div class="chat-area">
+            <div class="chat-header" id="chat-header" style="display: none;">
+                <div class="chat-header-info">
+                    <img src="https://ui-avatars.com/api/?name=User&background=random" alt="Avatar" id="active-user-avatar">
+                    <div>
+                        <h4 id="active-user-name">Select a user</h4>
+                        <span id="typing-status" class="typing-status"></span>
+                    </div>
+                </div>
+                <div class="chat-header-actions">
+                    <button id="video-call-btn" title="Video Call"><i class="fa-solid fa-video"></i></button>
+                </div>
+            </div>
+
+            <div class="chat-messages" id="chat-messages">
+                <div class="welcome-screen">
+                    <h2>Welcome to ProChat</h2>
+                    <p>Select a user from the sidebar to start chatting.</p>
+                </div>
+            </div>
+
+            <div class="chat-input-container" id="chat-input-container" style="display: none;">
+                <input type="file" id="image-upload" accept="image/*" style="display: none;">
+                <button id="attach-btn"><i class="fa-solid fa-paperclip"></i></button>
+                <input type="text" id="message-input" placeholder="Type a message...">
+                <button id="send-btn"><i class="fa-solid fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <div class="video-overlay" id="video-overlay" style="display: none;">
+        <div class="video-container">
+            <video id="remote-video" autoplay playsinline></video>
+            <video id="local-video" autoplay playsinline muted></video>
+            <div class="video-controls">
+                <button id="end-call-btn" class="danger"><i class="fa-solid fa-phone-slash"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <div class="incoming-call-modal" id="incoming-call-modal" style="display: none;">
+        <h3 id="caller-name">Someone is calling...</h3>
+        <div class="call-actions">
+            <button id="accept-call" class="success"><i class="fa-solid fa-phone"></i> Accept</button>
+            <button id="reject-call" class="danger"><i class="fa-solid fa-phone-slash"></i> Reject</button>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
